@@ -9,5 +9,37 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180033-1C21-yang-chen-li-fei-wang-2018-coherence-breaking-amendment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a reference basis in dimension $d$. A channel is coherence-breaking if it sends every density matrix to a diagonal matrix in this basis. Its coherence-breaking index $n(\\Phi)$ is the least positive integer $k$ for which $\\Phi^k$ is coherence-breaking, where powers denote repeated composition.\n\nProve that for every incoherent channel $\\Phi$ with finite coherence-breaking index $n=n(\\Phi)\\ge 2$, there exists a unitary $U$ on $\\mathbb{C}^d$ such that\n$$\n\\Phi\\circ(\\Lambda_U\\circ\\Phi)^{n-1},\\qquad \\Lambda_U(X)=UXU^\\dagger,\n$$\nis not coherence-breaking. The composite uses $n$ copies of $\\Phi$ and the same $\\Lambda_U$ between each consecutive pair. Thus some density matrix has an output with a nonzero off-diagonal entry.",
+          "title": "Yang–Chen–Li–Fei–Wang conjecture on amending incoherent channels by a unitary",
+          "value": "The conjecture asks whether the same unitary control at every intermediate step lets at least one input state retain coherence through the number of channel uses that would otherwise erase all coherence."
+        },
+        "zh": {
+          "statement": "在 $d$ 维空间中固定一组参考基。若一个信道把每个密度矩阵都映为该基下的对角矩阵，就称它为相干破坏信道。相干破坏指数 $n(\\Phi)$ 是使 $\\Phi^k$ 成为相干破坏信道的最小正整数 $k$，其中幂表示反复复合。\n\n证明对每个相干破坏指数有限且满足 $n=n(\\Phi)\\ge 2$ 的非相干信道 $\\Phi$，都存在 $\\mathbb{C}^d$ 上的酉算子 $U$，使得\n$$\n\\Phi\\circ(\\Lambda_U\\circ\\Phi)^{n-1},\\qquad \\Lambda_U(X)=UXU^\\dagger,\n$$\n不再破坏所有输入态的相干性。该复合使用 $n$ 次 $\\Phi$，在相邻两次使用之间均插入同一个 $\\Lambda_U$。因此至少有一个密度矩阵的输出含有非零的非对角元。",
+          "title": "Yang–Chen–Li–Fei–Wang 关于用酉操作修正非相干信道的猜想",
+          "value": "猜想询问，当有限次迭代恰好足以消去所有输入态的相干性时，能否在每个中间步骤采用同一个酉操作，使至少一个输入态经过同样次数的信道后仍有相干性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Long-Mei Yang",
+          "Bin Chen",
+          "Tao Li",
+          "Shao-Ming Fei",
+          "Zhi-Xi Wang"
+        ],
+        "locator": "arXiv:1810.09642v1, §5 (Conclusions), printed and PDF p. 7, the conjecture beginning “In addition, for a d-dimensional quantum channel Φ with n(Φ) ≥ 2”. The definitions and the index are in §2, p. 2, Eq. (1) and the preceding paragraph.",
+        "path": "README.md",
+        "prior_credit": "Yang, Chen, Li, Fei and Wang pose the arbitrary-dimensional conjecture in §5 of arXiv:1810.09642v1. Their Lemmas 4.4–4.5 prove the interleaved amendment for the index-two qubit families in Eqs. (2) and (4). The TrureTuring theorem D5.S3.Quantum.QuantumChannels.CoherenceBreakingAmendment.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 proves the finite-index claim with one unitary used in every gap.",
+        "revision": "c6f27c5ce727a21af94f69dd9d5f6596776d0916",
+        "sha256": "740255e35bf136251aa1a9af918a90c6d539a51e9dd51aa998ed2750660a8aa3"
+      },
+      "state": "preparing",
+      "target_digest": "ba7f23ed43fe35d0e2fc499f6554ecf30eb11776b7d9eaecbf6eb600a8a67f2a"
+    }
+  }
 }
