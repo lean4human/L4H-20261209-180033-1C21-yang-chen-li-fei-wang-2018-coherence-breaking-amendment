@@ -24,6 +24,30 @@
           "value": "猜想询问，当有限次迭代恰好足以消去所有输入态的相干性时，能否在每个中间步骤采用同一个酉操作，使至少一个输入态经过同样次数的信道后仍有相干性。"
         }
       },
+      "review": {
+        "boundary_cases": "For n = 2 the target uses one gap and gives the second-iterate problem. The explicit n bound omits index one and the breaking hypothesis at n omits infinite index. At d at most one every output is diagonal, so the least-index premise is impossible.",
+        "correspondence": {
+          "conclusion": "For each channel and index under those hypotheses, some unitary on the same dimension serves in every gap between successive copies of the channel and leaves some density matrix with a nonzero off-diagonal output entry.",
+          "correspondence": "Finite matrix indices encode the reference basis. The Kraus sum, trace preservation and minimality occur explicitly in Target.lean. Function iteration encodes repeated composition and mulLeftRight implements conjugation by U and its adjoint.",
+          "definitions": "A trace-preserving finite Kraus sum acts on complex matrices. A Kraus family expresses incoherence when each column has at most one nonzero entry. Coherence breaking means every positive semidefinite trace-one input has diagonal output.",
+          "hypotheses": "For each dimension and trace-preserving incoherent Kraus family, the index n is at least two, the n-fold iterate breaks coherence, and every positive iterate strictly below n fails to break it.",
+          "reviewer": "site-review-sNzVrW_k_BERkXJivXY8CEYJ91jp1uWySRmTqDsaU9w",
+          "scope": "The source repeats the same label for the unitary operation in each gap. The registered TrureTuring reading and frozen manuscript use one common unitary. The general index-at-least-two claim includes the adjacent index-at-least-three passage.",
+          "source_statement": "Section 5 of arXiv:1810.09642v1 on printed and PDF page 7 conjectures amendment for a d-dimensional channel of index at least two. Section 2 restricts that index to incoherent channels and defines its least positive value."
+        },
+        "dependencies": "The target imports Mathlib for complex matrices, adjoints, matrix positivity and trace, iterated functions, finite sums and the unitary group. The paper provides the mathematical definitions in Section 2 and the conjecture in Section 5.",
+        "domains": "The paper fixes a reference basis on a finite-dimensional complex quantum system. Fin d supplies its row and column indices and Fin r enumerates finite Kraus operators. A finite Kraus representation suffices for the source definition at finite dimension.",
+        "evidence": {
+          "audit_sha256": "0fae686f92170cb8491e76bf942aab1db4ed1412dabace8c5a5d430e07e466fd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f6d0698a1b86d48a5864416d81102b55d1c158f45560b2f79d12fa0a9d9d7461"
+        },
+        "nonvacuity": "The qubit channel in Example 4.2 with nonzero γ and absolute value at most one has an off-diagonal first-step output and a constant I/2 second-step output, so it satisfies the index-two premises.",
+        "preparer": "site-publication-c6f27c5ce727a21af94f69dd9d5f6596776d0916",
+        "reviewer": "site-review-sNzVrW_k_BERkXJivXY8CEYJ91jp1uWySRmTqDsaU9w",
+        "source_sha256": "740255e35bf136251aa1a9af918a90c6d539a51e9dd51aa998ed2750660a8aa3",
+        "target_digest": "ba7f23ed43fe35d0e2fc499f6554ecf30eb11776b7d9eaecbf6eb600a8a67f2a"
+      },
       "source": {
         "authors": [
           "Long-Mei Yang",
@@ -38,7 +62,7 @@
         "revision": "c6f27c5ce727a21af94f69dd9d5f6596776d0916",
         "sha256": "740255e35bf136251aa1a9af918a90c6d539a51e9dd51aa998ed2750660a8aa3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ba7f23ed43fe35d0e2fc499f6554ecf30eb11776b7d9eaecbf6eb600a8a67f2a"
     }
   }
