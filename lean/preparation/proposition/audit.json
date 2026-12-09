@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty family gives the zero map. In positive dimension it cannot obey the trace-preserving identity, and dimension zero cannot meet the index bound.",
+      "clause": "kraus-action",
+      "conclusion": "The sum over Fin r agrees term by term with the finite Kraus representation in the manuscript and Section 2.",
+      "definitions": "The term K s * X * (K s)ᴴ is the product of a Kraus matrix, the input and the adjoint of that Kraus matrix.",
+      "dependencies": "Mathlib complex matrix multiplication, the conjugate transpose and the finite sum over Fin r supply the operations in the representation.",
+      "hypotheses": "The map acts on all complex square matrices in the reference basis. The target separately imposes trace preservation and the column condition.",
+      "nonvacuity": "Section 2 displays explicit two-operator qubit Kraus representations, so the finite Kraus domain contains the source families.",
+      "quantifiers": "For each finite dimension and family size, the same indexed Kraus family defines the map at every input matrix.",
+      "scope_and_credit": "The Kraus representation comes from the manuscript and the paper preliminaries. The target uses it for arbitrary finite dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero Kraus columns are allowed, since every entry off the chosen row is then zero. A branch with zero probability imposes no normalized output condition.",
+      "clause": "trace-preserving-incoherent-channel",
+      "conclusion": "The hypotheses give the paper’s CPTP incoherent channel. Conversely the branch test on each basis state forces the column support condition on the chosen representation.",
+      "definitions": "A Kraus column applied to the corresponding basis vector yields a vector supported on at most one coordinate. Taking its outer product gives a diagonal branch output on that basis state.",
+      "dependencies": "Finite Kraus form gives complete positivity. The trace-preserving equality gives preservation of trace by cyclicity of matrix trace.",
+      "hypotheses": "The sum of the products K_s adjoint times K_s equals the identity. Each Kraus branch sends diagonal states to a diagonal matrix before normalization.",
+      "nonvacuity": "The paper’s second Kraus family in Eqs. (4)–(5) has diagonal and antidiagonal Kraus matrices, so both satisfy the column condition.",
+      "quantifiers": "The theorem ranges over every pair of sizes and every family satisfying the hypotheses. The column predicate ranges over every Kraus operator and every column.",
+      "scope_and_credit": "Section 2 distinguishes the per-Kraus incoherence requirement from mere preservation of diagonal inputs by the whole channel. The target uses the per-Kraus definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no distinct indices when the dimension is zero or one. Every map is then coherence-breaking under the target test and an index of at least two is impossible.",
+      "clause": "coherence-breaking-test",
+      "conclusion": "Coherence breaks precisely when all the tested off-diagonal entries vanish. Negating that condition yields a density input and a nonzero off-diagonal output entry.",
+      "definitions": "PosSemidef and trace one encode a density matrix. Vanishing at every distinct row and column is exactly diagonal output.",
+      "dependencies": "The predicate uses Mathlib positive semidefiniteness and matrix trace together with equality of complex matrix entries.",
+      "hypotheses": "The two density conditions occur as implications before the output test. The predicate can then be used on each iterate and on the amended composite.",
+      "nonvacuity": "For nonzero γ in Example 4.2 a qubit state with nonzero y Bloch coordinate has nonzero x output coordinate on the first use.",
+      "quantifiers": "The predicate tests every density matrix and every ordered pair of distinct basis indices in the output.",
+      "scope_and_credit": "Section 2 gives the every-state test for incoherent output. The same output test is used in the paper for composites involving a unitary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison 1 ≤ k excludes the identity iterate. The bound 2 ≤ n excludes index one, and n = 2 tests only k = 1 below n.",
+      "clause": "least-positive-index",
+      "conclusion": "The antecedents identify n with the finite coherence-breaking index, so the conclusion applies to the number of uses required by the source.",
+      "definitions": "The iterate notation in Target.lean denotes function composition. The breaking test at n and all the earlier failures characterize the minimum in Eq. (1).",
+      "dependencies": "Mathlib supplies function iteration on matrix maps. The natural number comparisons encode the positivity and strict upper bound in Eq. (1).",
+      "hypotheses": "Existence of a breaking iterate is witnessed at the chosen n. The separate minimality premise rules out each positive earlier iterate.",
+      "nonvacuity": "Example 4.2 with 0 < |γ| ≤ 1 provides a first iterate that keeps coherence and a second iterate that is completely depolarizing.",
+      "quantifiers": "For each eligible Kraus family the statement ranges over natural numbers n with n at least two and over every positive natural number k below n.",
+      "scope_and_credit": "The minimum comes from Eq. (1) on page 2. Section 5 expressly extends the question to finite index at least two in arbitrary finite dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With n = 2 the operator specializes to channel, unitary, channel. For n ≥ 2 natural subtraction yields the intended number of gaps.",
+      "clause": "one-conjugation-in-every-gap",
+      "conclusion": "The resulting operator interleaves conjugation in each of n minus one gaps and contains n copies of the channel, in the order printed in Section 5.",
+      "definitions": "LinearMap.mulLeftRight with U and its adjoint sends X to U X U adjoint. The outer Kraus map follows the n minus one repeated unitary-channel pairs.",
+      "dependencies": "The Lean composite uses ordinary function composition and iteration, with Mathlib left-right multiplication and matrix conjugate transpose.",
+      "hypotheses": "The composite is evaluated at the index under the premise n ≥ 2, and the conclusion requires the chosen U to be a member of the d-dimensional unitary group.",
+      "nonvacuity": "The diagonal phase in Example 4.2 yields a concrete nontrivial unitary in the unique gap for the nonzero-γ index-two qubit case.",
+      "quantifiers": "After the channel and n are fixed, the conclusion chooses one U. Each repeated factor of the composite refers to that same U and the same Kraus family.",
+      "scope_and_credit": "The repeated Lambda-alpha label appears in the paper. The use of one common U follows the frozen manuscript and the registered reading in TrureTuring issue 18385.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one and the use of a unitary only after the final channel are separate paper passages. Example 4.2 distinguishes final postcomposition from the interleaved witness.",
+      "clause": "existence-of-an-amendment",
+      "conclusion": "The Lean goal has the positive conjecture direction. It satisfies the existence of an amendment in Section 5 through failure of the every-input diagonal test.",
+      "definitions": "Matrix.unitaryGroup imposes unitarity. The negated IsCoherenceBreaking predicate means some density matrix has a nonzero off-diagonal output entry.",
+      "dependencies": "The conclusion uses Mathlib unitarity and the target’s explicitly defined amended and coherence-breaking predicates.",
+      "hypotheses": "The witness must meet the unitary condition in the same reference space as the channel and must make the complete amended composite fail the breaking test.",
+      "nonvacuity": "Example 4.2 gives both a qualifying channel and a unitary with a surviving coherence component in the nonzero-γ subcase.",
+      "quantifiers": "There exists a unitary for each fixed channel and eligible index. The selected unitary is independent of the gap, and the surviving density input may depend on it.",
+      "scope_and_credit": "The general question is attributed to the five paper authors. Lemmas 4.4–4.5 address the two qubit families and the separate TrureTuring result proves the frozen general claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f6d0698a1b86d48a5864416d81102b55d1c158f45560b2f79d12fa0a9d9d7461",
+  "repository": "lean4human/L4H-20261209-180033-1C21-yang-chen-li-fei-wang-2018-coherence-breaking-amendment",
+  "reviewer_operation": "site-review-sNzVrW_k_BERkXJivXY8CEYJ91jp1uWySRmTqDsaU9w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the complete conjecture on page 7 with the definitions and Eq. (1) on page 2, the frozen manuscript and every premise and conclusion of wishpool_target_prop. The clauses cover finite Kraus action, trace preservation, per-operator incoherence, the density-matrix test, the least positive breaking index and the unitary witness with the repeated interleaved order. Section 5’s adjacent index-at-least-three passage is included within the general claim. Section 4’s index-one and final-unitary passages describe distinct operations, and Example 4.2 resolves the universal final-unitary variant negatively.",
+  "source_digest": "740255e35bf136251aa1a9af918a90c6d539a51e9dd51aa998ed2750660a8aa3",
+  "target_id": "proposition"
+}
